@@ -439,17 +439,19 @@
     }
 
     .btn-search {
+      width: 34px;
+      height: 34px;
+      justify-content: center;
       background: #eef2ff;
       color: #3730a3;
       border: 1px solid #c7d2fe;
       border-radius: 12px;
-      padding: 7px 10px;
+      padding: 0;
       font-size: 0.82rem;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
       white-space: nowrap;
     }
 
@@ -581,10 +583,299 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    .model-suggestions-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(17, 24, 39, 0.55);
+    }
+
+    .model-suggestions-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: min(82vh, 640px);
+      overflow: auto;
+      padding: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.25);
+    }
+
+    .model-suggestions-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 5px;
+    }
+
+    .model-suggestions-header h2 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .model-suggestions-close {
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .model-suggestions-note {
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .model-suggestions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .model-suggestion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .model-suggestion-info {
+      min-width: 0;
+    }
+
+    .model-suggestion-name {
+      display: block;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .model-suggestion-price {
+      display: block;
+      margin-top: 3px;
+      color: #047857;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .model-suggestion-button {
+      flex-shrink: 0;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-model-suggestions {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .btn-compare {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+      background: #f5f3ff;
+      color: #5b21b6;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .price-comparison-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 121;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(17, 24, 39, 0.55);
+    }
+
+    .price-comparison-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: min(82vh, 680px);
+      overflow: auto;
+      padding: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.25);
+    }
+
+    .price-comparison-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 5px;
+    }
+
+    .price-comparison-header h2 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .price-comparison-close {
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .price-comparison-summary {
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .price-comparison-results {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .price-comparison-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .price-comparison-row.cheapest {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .price-comparison-info {
+      min-width: 0;
+    }
+
+    .price-comparison-store {
+      display: block;
+      font-size: 0.86rem;
+    }
+
+    .price-comparison-title {
+      margin-top: 3px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .price-comparison-link {
+      display: inline-block;
+      margin-top: 4px;
+      color: #3730a3;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .price-comparison-price {
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .price-comparison-state {
+      padding: 18px 10px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .price-comparison-refresh {
+      width: 100%;
+      margin-top: 12px;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .price-comparison-refresh:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
+  <div id="modelSuggestionsModal" class="model-suggestions-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modelSuggestionsTitle">
+    <section class="model-suggestions-panel">
+      <header class="model-suggestions-header">
+        <h2 id="modelSuggestionsTitle">💡 Modelos sugeridos</h2>
+        <button type="button" id="modelSuggestionsCloseBtn" class="model-suggestions-close" aria-label="Cerrar sugerencias">×</button>
+      </header>
+      <p id="modelSuggestionsNote" class="model-suggestions-note"></p>
+      <div id="modelSuggestionsList" class="model-suggestions-list"></div>
+    </section>
+  </div>
+  <div id="priceComparisonModal" class="price-comparison-modal hidden" role="dialog" aria-modal="true" aria-labelledby="priceComparisonTitle">
+    <section class="price-comparison-panel">
+      <header class="price-comparison-header">
+        <h2 id="priceComparisonTitle">⚖️ Comparar precios</h2>
+        <button type="button" id="priceComparisonCloseBtn" class="price-comparison-close" aria-label="Cerrar comparador">×</button>
+      </header>
+      <p id="priceComparisonSummary" class="price-comparison-summary"></p>
+      <div id="priceComparisonResults" class="price-comparison-results" aria-live="polite"></div>
+      <button type="button" id="priceComparisonRefreshBtn" class="price-comparison-refresh">↻ Actualizar precios</button>
+    </section>
+  </div>
 
   <div class="app-container">
     <header class="header-banner">
@@ -664,9 +955,13 @@
   <script>
     (function () {
       const APP_VERSION = "v1.2.0";
+      const WORKER_URL = "https://wishlist-price-comparator.molinas87.workers.dev";
       var STORAGE_KEY = "mi_wishlist_items_v2";
       var memoryFallback = [];
       var items = [];
+      var suggestionRequestId = 0;
+      var comparisonRequestId = 0;
+      var activeComparisonQuery = "";
       var fallbackLocation = { latitude: -33.4569, longitude: -70.5975 };
       var branchLocation = {
         latitude: fallbackLocation.latitude,
@@ -840,6 +1135,265 @@
 
       function stripProtocol(urlStr) {
         return urlStr.replace(/^https?:\/\//i, "");
+      }
+
+      function isGenericSearch(text) {
+        var value = String(text || "").trim();
+        var words = value.split(/\s+/).filter(Boolean);
+        return words.length >= 2 && !/\d/.test(value);
+      }
+
+      function safeHttpUrl(url) {
+        if (typeof url !== "string") return "";
+        try {
+          var parsed = new URL(url);
+          return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.href : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function normalizeWorkerPrice(price) {
+        if (typeof price === "number") return isFinite(price) && price >= 0 ? price : null;
+        if (typeof price !== "string" || !price.trim()) return null;
+        var digits = price.replace(/[^\d]/g, "");
+        if (!digits) return null;
+        var parsed = Number(digits);
+        return isFinite(parsed) ? parsed : null;
+      }
+
+      function formatWorkerPrice(price) {
+        return new Intl.NumberFormat("es-CL", {
+          style: "currency",
+          currency: "CLP",
+          maximumFractionDigits: 0
+        }).format(price);
+      }
+
+      function closeModelSuggestions() {
+        suggestionRequestId++;
+        document.getElementById("modelSuggestionsModal").classList.add("hidden");
+      }
+
+      function selectSuggestedModel(modelName) {
+        var input = document.getElementById("singleInput");
+        document.getElementById("tabSingle").classList.add("active");
+        document.getElementById("tabBulk").classList.remove("active");
+        document.getElementById("singleMode").classList.remove("hidden");
+        document.getElementById("bulkMode").classList.add("hidden");
+        input.value = modelName;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        closeModelSuggestions();
+        input.focus();
+        openPriceComparison(modelName);
+      }
+
+      function openModelSuggestions(query) {
+        var list = document.getElementById("modelSuggestionsList");
+        var note = document.getElementById("modelSuggestionsNote");
+        var modal = document.getElementById("modelSuggestionsModal");
+        var requestId = ++suggestionRequestId;
+        document.getElementById("modelSuggestionsTitle").textContent = "💡 Modelos sugeridos: " + query;
+        list.innerHTML = "";
+        note.textContent = "Buscando modelos y precios reales para esta consulta…";
+        modal.classList.remove("hidden");
+
+        fetch(WORKER_URL + "?q=" + encodeURIComponent(query) + "&mode=top5")
+          .then(function (response) {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.json();
+          })
+          .then(function (payload) {
+            if (requestId !== suggestionRequestId) return;
+            var suggestions = payload && Array.isArray(payload.top5) ? payload.top5 : [];
+            var validSuggestions = suggestions.map(function (suggestion) {
+              return {
+                title: suggestion && typeof suggestion.title === "string" ? suggestion.title.trim() : "",
+                price: normalizeWorkerPrice(suggestion && suggestion.price),
+                store: suggestion && typeof suggestion.store === "string" ? suggestion.store.trim() : "",
+                url: safeHttpUrl(suggestion && suggestion.url)
+              };
+            }).filter(function (suggestion) {
+              return suggestion.title && suggestion.price !== null && suggestion.store && suggestion.url;
+            }).sort(function (a, b) {
+              return a.price - b.price;
+            }).slice(0, 5);
+
+            list.innerHTML = "";
+            if (validSuggestions.length === 0) {
+              note.textContent = "El Worker no devolvió modelos con precio y enlace válidos para esta búsqueda.";
+              return;
+            }
+
+            note.textContent = "Resultados reales del Worker, ordenados por precio. Los valores y enlaces pueden cambiar en la tienda.";
+            validSuggestions.forEach(function (suggestion, index) {
+              var row = document.createElement("article");
+              row.className = "model-suggestion";
+
+              var info = document.createElement("div");
+              info.className = "model-suggestion-info";
+
+              var name = document.createElement("strong");
+              name.className = "model-suggestion-name";
+              name.textContent = (index + 1) + ". " + suggestion.title;
+
+              var price = document.createElement("span");
+              price.className = "model-suggestion-price";
+              price.textContent = formatWorkerPrice(suggestion.price) + " · " + suggestion.store;
+
+              var link = document.createElement("a");
+              link.className = "price-comparison-link";
+              link.href = suggestion.url;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = "Ver oferta ↗";
+
+              var button = document.createElement("button");
+              button.type = "button";
+              button.className = "model-suggestion-button";
+              button.textContent = "Buscar este modelo";
+              button.addEventListener("click", function () {
+                selectSuggestedModel(suggestion.title);
+              });
+
+              info.appendChild(name);
+              info.appendChild(price);
+              info.appendChild(link);
+              row.appendChild(info);
+              row.appendChild(button);
+              list.appendChild(row);
+            });
+          })
+          .catch(function (error) {
+            if (requestId !== suggestionRequestId) return;
+            list.innerHTML = "";
+            note.textContent = "No se pudieron cargar las sugerencias del Worker. " +
+              (error && error.message ? error.message : "Intenta de nuevo.");
+          });
+      }
+
+      function closePriceComparison() {
+        comparisonRequestId++;
+        document.getElementById("priceComparisonModal").classList.add("hidden");
+      }
+
+      function renderPriceComparisonRow(store, title, price, url, isCheapest) {
+        var row = document.createElement("article");
+        row.className = "price-comparison-row" + (isCheapest ? " cheapest" : "");
+
+        var info = document.createElement("div");
+        info.className = "price-comparison-info";
+
+        var storeEl = document.createElement("strong");
+        storeEl.className = "price-comparison-store";
+        storeEl.textContent = (isCheapest ? "🏆 Más económico · " : "") + store;
+
+        var titleEl = document.createElement("div");
+        titleEl.className = "price-comparison-title";
+        titleEl.textContent = title || "Sin título informado";
+
+        info.appendChild(storeEl);
+        info.appendChild(titleEl);
+        if (url) {
+          var link = document.createElement("a");
+          link.className = "price-comparison-link";
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Ver oferta ↗";
+          info.appendChild(link);
+        }
+
+        var priceEl = document.createElement("span");
+        priceEl.className = "price-comparison-price";
+        priceEl.textContent = price === null ? "Sin precio" : formatWorkerPrice(price);
+        row.appendChild(info);
+        row.appendChild(priceEl);
+        return row;
+      }
+
+      function openPriceComparison(query) {
+        activeComparisonQuery = String(query || "").trim();
+        var modal = document.getElementById("priceComparisonModal");
+        var title = document.getElementById("priceComparisonTitle");
+        var summary = document.getElementById("priceComparisonSummary");
+        var results = document.getElementById("priceComparisonResults");
+        var refresh = document.getElementById("priceComparisonRefreshBtn");
+        var requestId = ++comparisonRequestId;
+
+        title.textContent = "⚖️ Comparar precios: " + activeComparisonQuery;
+        summary.textContent = "Consultando Falabella, Paris y Ripley…";
+        results.innerHTML = '<div class="price-comparison-state">Consultando precios…</div>';
+        refresh.disabled = true;
+        modal.classList.remove("hidden");
+
+        fetch(WORKER_URL + "?q=" + encodeURIComponent(activeComparisonQuery))
+          .then(function (response) {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.json();
+          })
+          .then(function (payload) {
+            if (requestId !== comparisonRequestId) return;
+            results.innerHTML = "";
+
+            var cheapest = payload && payload.cheapest ? payload.cheapest : null;
+            var cheapestPrice = normalizeWorkerPrice(cheapest && cheapest.price);
+            if (cheapest && cheapestPrice !== null) {
+              results.appendChild(renderPriceComparisonRow(
+                cheapest.name || cheapest.store || cheapest.id || "Tienda",
+                cheapest.title,
+                cheapestPrice,
+                safeHttpUrl(cheapest.url),
+                true
+              ));
+            }
+
+            var storeResults = payload && Array.isArray(payload.results) ? payload.results.slice() : [];
+            storeResults = storeResults.map(function (result) {
+              return {
+                store: result && (result.name || result.store || result.id) ? String(result.name || result.store || result.id) : "Tienda",
+                title: result && typeof result.title === "string" ? result.title : "",
+                price: normalizeWorkerPrice(result && result.price),
+                url: safeHttpUrl(result && result.url)
+              };
+            }).sort(function (a, b) {
+              if (a.price !== null && b.price === null) return -1;
+              if (a.price === null && b.price !== null) return 1;
+              if (a.price !== null && b.price !== null && a.price !== b.price) return a.price - b.price;
+              return 0;
+            });
+
+            storeResults.forEach(function (result) {
+              results.appendChild(renderPriceComparisonRow(
+                result.store,
+                result.title,
+                result.price,
+                result.url,
+                false
+              ));
+            });
+
+            if (!cheapest || cheapestPrice === null) {
+              summary.textContent = "El Worker no informó una oferta más económica con precio válido.";
+            } else {
+              summary.textContent = "Oferta más económica informada por el Worker:";
+            }
+            if (storeResults.length === 0 && (!cheapest || cheapestPrice === null)) {
+              results.innerHTML = '<div class="price-comparison-state">El Worker no devolvió resultados para esta búsqueda.</div>';
+            }
+            refresh.disabled = false;
+          })
+          .catch(function (error) {
+            if (requestId !== comparisonRequestId) return;
+            results.innerHTML = "";
+            var errorEl = document.createElement("div");
+            errorEl.className = "price-comparison-state";
+            errorEl.textContent = "No se pudo consultar el comparador. " +
+              (error && error.message ? error.message : "Intenta de nuevo.");
+            results.appendChild(errorEl);
+            summary.textContent = "Error al consultar el Worker.";
+            refresh.disabled = false;
+          });
       }
 
       function distanceInKilometers(from, to) {
@@ -1094,7 +1648,32 @@
           searchLink.target = "_blank";
           searchLink.rel = "noopener noreferrer";
           searchLink.className = "btn-search";
-          searchLink.textContent = "🔍 Buscar";
+          searchLink.textContent = "🔍";
+          searchLink.title = "Buscar en Google";
+          searchLink.setAttribute("aria-label", "Buscar " + item.title + " en Google");
+
+          var compareBtn = document.createElement("button");
+          compareBtn.type = "button";
+          compareBtn.className = "btn-compare";
+          compareBtn.textContent = "⚖️";
+          compareBtn.title = "Comparar precios";
+          compareBtn.setAttribute("aria-label", "Comparar precios de " + item.title);
+          compareBtn.addEventListener("click", function () {
+            openPriceComparison(item.title);
+          });
+
+          var suggestionBtn = null;
+          if (isGenericSearch(item.title)) {
+            suggestionBtn = document.createElement("button");
+            suggestionBtn.type = "button";
+            suggestionBtn.className = "btn-model-suggestions";
+            suggestionBtn.textContent = "💡";
+            suggestionBtn.title = "Sugerir modelos para " + item.title;
+            suggestionBtn.setAttribute("aria-label", suggestionBtn.title);
+            suggestionBtn.addEventListener("click", function () {
+              openModelSuggestions(item.title);
+            });
+          }
 
           var delBtn = document.createElement("button");
           delBtn.type = "button";
@@ -1110,6 +1689,8 @@
           });
 
           actions.appendChild(searchLink);
+          actions.appendChild(compareBtn);
+          if (suggestionBtn) actions.appendChild(suggestionBtn);
           actions.appendChild(delBtn);
 
           card.appendChild(checkBtn);
@@ -1234,6 +1815,24 @@
         items = loadItems();
         document.getElementById("appVersion").textContent = APP_VERSION;
         render();
+        document.getElementById("modelSuggestionsCloseBtn").addEventListener("click", closeModelSuggestions);
+        document.getElementById("modelSuggestionsModal").addEventListener("click", function (event) {
+          if (event.target === this) closeModelSuggestions();
+        });
+        document.getElementById("priceComparisonCloseBtn").addEventListener("click", closePriceComparison);
+        document.getElementById("priceComparisonModal").addEventListener("click", function (event) {
+          if (event.target === this) closePriceComparison();
+        });
+        document.getElementById("priceComparisonRefreshBtn").addEventListener("click", function () {
+          if (activeComparisonQuery) openPriceComparison(activeComparisonQuery);
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !document.getElementById("modelSuggestionsModal").classList.contains("hidden")) {
+            closeModelSuggestions();
+          } else if (event.key === "Escape" && !document.getElementById("priceComparisonModal").classList.contains("hidden")) {
+            closePriceComparison();
+          }
+        });
 
         var tabSingle = document.getElementById("tabSingle");
         var tabBulk = document.getElementById("tabBulk");
