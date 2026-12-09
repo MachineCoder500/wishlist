@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#6d28d9" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>" />
   <title>Mi Lista de Deseos (Wishlist)</title>
   <style>
     :root {
@@ -63,6 +64,20 @@
       font-size: 1.55rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .app-version {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.72rem;
+      line-height: 1.2;
     }
 
     .btn-clear {
@@ -232,6 +247,71 @@
       flex-direction: column;
       gap: 10px;
       padding: 0 8px;
+    }
+
+    .wishlist-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .branch-references {
+      margin-top: 6px;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: #4b5563;
+      font-size: 0.75rem;
+    }
+
+    .branch-disclosure summary {
+      color: #3730a3;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      width: fit-content;
+    }
+
+    .branch-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .branch-disclosure summary::before {
+      content: "📍 ";
+    }
+
+    .branch-reference-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 3px 7px;
+      line-height: 1.45;
+    }
+
+    .branch-reference-row + .branch-reference-row {
+      margin-top: 3px;
+    }
+
+    .branch-reference-brand {
+      color: #374151;
+      font-weight: 700;
+    }
+
+    .branch-reference-link {
+      color: #4f46e5;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+
+    .branch-reference-note {
+      margin-top: 5px;
+      color: #6b7280;
+      font-size: 0.7rem;
+      line-height: 1.35;
     }
 
     .wish-card {
@@ -501,213 +581,18 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    /* Price comparison modal */
-    .comparison-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 110;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: rgba(17, 24, 39, 0.55);
-    }
-
-    .comparison-panel {
-      width: 100%;
-      max-width: 480px;
-      max-height: min(82vh, 680px);
-      overflow: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.25);
-    }
-
-    .comparison-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 18px 18px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .comparison-heading {
-      min-width: 0;
-    }
-
-    .comparison-heading h2 {
-      font-size: 1.05rem;
-      line-height: 1.35;
-      overflow-wrap: anywhere;
-    }
-
-    .comparison-subtitle {
-      margin-top: 4px;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-    }
-
-    .comparison-close {
-      flex-shrink: 0;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .comparison-results {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      padding: 14px 18px;
-    }
-
-    .comparison-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-    }
-
-    .comparison-row.cheapest {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
-    }
-
-    .comparison-store {
-      min-width: 0;
-    }
-
-    .comparison-store-name {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.9rem;
-      font-weight: 800;
-    }
-
-    .comparison-status {
-      margin-top: 3px;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      overflow-wrap: anywhere;
-    }
-
-    .comparison-price {
-      flex-shrink: 0;
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-align: right;
-    }
-
-    .comparison-store-link {
-      display: inline-block;
-      margin-top: 4px;
-      color: #3730a3;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .comparison-loading,
-    .comparison-error {
-      padding: 18px 12px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      text-align: center;
-    }
-
-    .comparison-spinner {
-      display: inline-block;
-      width: 16px;
-      height: 16px;
-      margin-right: 7px;
-      vertical-align: -3px;
-      border: 2px solid #c7d2fe;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: comparison-spin 0.7s linear infinite;
-    }
-
-    @keyframes comparison-spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .comparison-footer {
-      padding: 0 18px 16px;
-    }
-
-    .comparison-refresh {
-      width: 100%;
-      background: #eef2ff;
-      color: #3730a3;
-      border: 1px solid #c7d2fe;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .comparison-refresh:disabled {
-      cursor: wait;
-      opacity: 0.65;
-    }
-
-    .btn-compare {
-      width: 34px;
-      height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      background: #f5f3ff;
-      color: #5b21b6;
-      border: 1px solid #ddd6fe;
-      border-radius: 10px;
-      font-size: 1rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .btn-compare:active {
-      background: #ede9fe;
-    }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
-  <div id="comparisonModal" class="comparison-modal hidden" role="dialog" aria-modal="true" aria-labelledby="comparisonTitle">
-    <div class="comparison-panel">
-      <header class="comparison-header">
-        <div class="comparison-heading">
-          <h2 id="comparisonTitle">Comparar precios</h2>
-          <p class="comparison-subtitle">Precios encontrados en tiendas chilenas</p>
-        </div>
-        <button type="button" id="comparisonCloseBtn" class="comparison-close" aria-label="Cerrar comparador">×</button>
-      </header>
-      <div id="comparisonResults" class="comparison-results" aria-live="polite"></div>
-      <footer class="comparison-footer">
-        <button type="button" id="comparisonRefreshBtn" class="comparison-refresh">↻ Actualizar precios</button>
-      </footer>
-    </div>
-  </div>
 
   <div class="app-container">
     <header class="header-banner">
       <div class="header-top">
-        <h1 class="header-title">🎁 Mi Wishlist</h1>
+        <div class="header-brand">
+          <h1 class="header-title">🎁 Mi Wishlist</h1>
+          <span id="appVersion" class="app-version"></span>
+        </div>
         <button type="button" id="clearAllBtn" class="btn-clear">🗑️ Vaciar</button>
       </div>
       <div id="counterPill" class="counter-pill">0 elementos</div>
@@ -778,17 +663,27 @@
 
   <script>
     (function () {
+      const APP_VERSION = "v1.2.0";
       var STORAGE_KEY = "mi_wishlist_items_v2";
-      var COMPARATOR_URL = "https://wishlist-price-comparator.molinas87.workers.dev";
       var memoryFallback = [];
       var items = [];
-      var activeComparisonItem = null;
-      var comparisonRequestId = 0;
-
-      var COMPARISON_STORES = [
-        { id: "falabella", name: "Falabella", searchUrl: "https://www.falabella.com/falabella-cl/search?Ntt=" },
-        { id: "paris", name: "Paris", searchUrl: "https://www.paris.cl/search?q=" },
-        { id: "ripley", name: "Ripley", searchUrl: "https://simple.ripley.cl/search/" }
+      var fallbackLocation = { latitude: -33.4569, longitude: -70.5975 };
+      var branchLocation = {
+        latitude: fallbackLocation.latitude,
+        longitude: fallbackLocation.longitude,
+        isUserLocation: false
+      };
+      var branchLocationRequested = false;
+      var referenceBranches = [
+        { brand: "Falabella", name: "Mallplaza Egaña", latitude: -33.4525, longitude: -70.5703 },
+        { brand: "Falabella", name: "Parque Arauco", latitude: -33.4024, longitude: -70.5781 },
+        { brand: "Falabella", name: "Costanera Center", latitude: -33.4172, longitude: -70.6065 },
+        { brand: "Paris", name: "Mallplaza Egaña", latitude: -33.4525, longitude: -70.5703 },
+        { brand: "Paris", name: "Parque Arauco", latitude: -33.4024, longitude: -70.5781 },
+        { brand: "Paris", name: "Costanera Center", latitude: -33.4172, longitude: -70.6065 },
+        { brand: "Ripley", name: "Mallplaza Egaña", latitude: -33.4525, longitude: -70.5703 },
+        { brand: "Ripley", name: "Parque Arauco", latitude: -33.4024, longitude: -70.5781 },
+        { brand: "Ripley", name: "Costanera Center", latitude: -33.4172, longitude: -70.6065 }
       ];
 
       var KNOWN_PART_NUMBERS = {
@@ -947,296 +842,118 @@
         return urlStr.replace(/^https?:\/\//i, "");
       }
 
-      function getComparisonQuery(item) {
-        var source = item.title || (item.url ? extractProductNameFromUrl(item.url) : "");
-        return String(source)
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/[+\/\-()]/g, " ")
-          .replace(/[^\p{L}\p{N}\s]/gu, " ")
-          .replace(/\s+/g, " ")
-          .trim();
+      function distanceInKilometers(from, to) {
+        var radians = Math.PI / 180;
+        var latitudeDelta = (to.latitude - from.latitude) * radians;
+        var longitudeDelta = (to.longitude - from.longitude) * radians;
+        var fromLatitude = from.latitude * radians;
+        var toLatitude = to.latitude * radians;
+        var haversine = Math.pow(Math.sin(latitudeDelta / 2), 2) +
+          Math.cos(fromLatitude) * Math.cos(toLatitude) *
+          Math.pow(Math.sin(longitudeDelta / 2), 2);
+        return 6371 * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
       }
 
-      function getStoreKey(value) {
-        var text = String(value || "").toLowerCase();
-        if (text.indexOf("falabella") !== -1) return "falabella";
-        if (text.indexOf("paris") !== -1) return "paris";
-        if (text.indexOf("ripley") !== -1) return "ripley";
-        return "";
-      }
-
-      function getOriginalStoreKey(item) {
-        if (!item.url) return "";
-        try {
-          return getStoreKey(new URL(item.url).hostname);
-        } catch (e) {
-          return "";
-        }
-      }
-
-      function getStoreSearchUrl(store, query) {
-        var encoded = encodeURIComponent(query);
-        return store.id === "ripley" ? store.searchUrl + encoded : store.searchUrl + encoded;
-      }
-
-      function normalizeComparisonPrice(price) {
-        if (typeof price === "number") {
-          return isFinite(price) && price >= 0 ? price : null;
-        }
-        if (typeof price !== "string" || !price.trim()) return null;
-        var digits = price.replace(/[^\d]/g, "");
-        if (!digits) return null;
-        var parsed = Number(digits);
-        return isFinite(parsed) ? parsed : null;
-      }
-
-      function getItemComparison(item, query) {
-        var comparison = item.comparison;
-        if (!comparison || comparison.query !== query || !Array.isArray(comparison.results) || comparison.error) {
-          return null;
-        }
-        return comparison;
-      }
-
-      function safeHttpUrl(url) {
-        if (typeof url !== "string") return "";
-        try {
-          var parsed = new URL(url);
-          return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
-        } catch (e) {
-          return "";
-        }
-      }
-
-      function createComparisonLink(label, url) {
-        var link = document.createElement("a");
-        link.className = "comparison-store-link";
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = label;
-        return link;
-      }
-
-      function renderComparisonRow(store, result, options) {
-        var row = document.createElement("article");
-        row.className = "comparison-row" + (options.cheapest ? " cheapest" : "");
-
-        var details = document.createElement("div");
-        details.className = "comparison-store";
-        var name = document.createElement("div");
-        name.className = "comparison-store-name";
-        name.textContent = store.name;
-
-        if (options.original) {
-          var originalTag = document.createElement("span");
-          originalTag.textContent = "Tienda original";
-          originalTag.style.color = "#047857";
-          name.appendChild(originalTag);
-        }
-        if (options.cheapest) {
-          var cheapestTag = document.createElement("span");
-          cheapestTag.textContent = "🏆 Más económico";
-          cheapestTag.style.color = "#047857";
-          name.appendChild(cheapestTag);
-        }
-        details.appendChild(name);
-
-        var price = normalizeComparisonPrice(result && result.price);
-        var status = document.createElement("div");
-        status.className = "comparison-status";
-        status.textContent = price !== null
-          ? (result.title ? result.title + " · " : "") + "Precio informado"
-          : (options.original ? "Enlace al producto original" : (result && result.status ? "Precio no disponible en esta tienda" : "Sin precio informado"));
-        details.appendChild(status);
-
-        var resultUrl = (options.original && options.fallbackUrl) || safeHttpUrl(result && result.url) || options.fallbackUrl;
-        if (resultUrl) {
-          details.appendChild(createComparisonLink(options.original ? "Abrir tienda original ↗" : "Ver en " + store.name + " ↗", resultUrl));
-        }
-
-        var priceEl = document.createElement("div");
-        priceEl.className = "comparison-price";
-        priceEl.textContent = price !== null
-          ? new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 }).format(price)
-          : "—";
-
-        row.appendChild(details);
-        row.appendChild(priceEl);
-        return row;
-      }
-
-      function renderComparison(item, comparison, loading) {
-        var title = document.getElementById("comparisonTitle");
-        var resultsEl = document.getElementById("comparisonResults");
-        var refreshBtn = document.getElementById("comparisonRefreshBtn");
-        title.textContent = item.title || "Comparar precios";
-        resultsEl.innerHTML = "";
-        refreshBtn.disabled = !!loading;
-
-        if (loading) {
-          var loadingEl = document.createElement("div");
-          loadingEl.className = "comparison-loading";
-          loadingEl.innerHTML = '<span class="comparison-spinner" aria-hidden="true"></span>Buscando precios…';
-          resultsEl.appendChild(loadingEl);
-          return;
-        }
-
-        if (comparison && comparison.error) {
-          var errorEl = document.createElement("div");
-          errorEl.className = "comparison-error";
-          errorEl.textContent = "No se pudieron actualizar los precios. Puedes abrir las búsquedas o volver a intentar.";
-          resultsEl.appendChild(errorEl);
-        }
-
-        var query = getComparisonQuery(item);
-        var originalKey = getOriginalStoreKey(item);
-        if (item.url && !originalKey) {
-          resultsEl.appendChild(renderComparisonRow(
-            { id: "original", name: item.domain || getCleanDomain(item.url) || "Tienda original" },
-            { price: null, url: item.url },
-            { original: true, cheapest: false, fallbackUrl: safeHttpUrl(item.url) }
-          ));
-        }
-
-        var received = comparison && Array.isArray(comparison.results) ? comparison.results : [];
-        var storeRows = COMPARISON_STORES.map(function (store) {
-          var result = null;
-          for (var i = 0; i < received.length; i++) {
-            var candidate = received[i];
-            if (getStoreKey(candidate.id) === store.id || getStoreKey(candidate.name) === store.id || getStoreKey(candidate.url) === store.id) {
-              result = candidate;
-              break;
-            }
+      function getNearestBranch(brand) {
+        var nearest = null;
+        referenceBranches.forEach(function (branch) {
+          if (branch.brand !== brand) return;
+          var distance = distanceInKilometers(branchLocation, branch);
+          if (!nearest || distance < nearest.distance) {
+            nearest = { branch: branch, distance: distance };
           }
-          if (!result && comparison && comparison.cheapest && getStoreKey(comparison.cheapest.id || comparison.cheapest.name) === store.id) {
-            result = comparison.cheapest;
-          }
-          result = result || { id: store.id, name: store.name, price: null, status: "unavailable" };
-          return {
-            store: store,
-            result: result,
-            price: normalizeComparisonPrice(result.price),
-            original: originalKey === store.id
+        });
+        return nearest;
+      }
+
+      function buildBranchReferenceContent() {
+        var section = document.createElement("div");
+        section.className = "branch-references";
+        ["Falabella", "Paris", "Ripley"].forEach(function (brand) {
+          var nearest = getNearestBranch(brand);
+          if (!nearest) return;
+
+          var row = document.createElement("div");
+          row.className = "branch-reference-row";
+
+          var brandEl = document.createElement("span");
+          brandEl.className = "branch-reference-brand";
+          brandEl.textContent = brand + ":";
+
+          var distanceEl = document.createElement("span");
+          distanceEl.textContent = "Sucursal más cercana: " + nearest.branch.name + " · ~" + nearest.distance.toFixed(1) + " km";
+
+          var mapLink = document.createElement("a");
+          mapLink.className = "branch-reference-link";
+          mapLink.href = "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(brand + " " + nearest.branch.name + ", Santiago, Chile");
+          mapLink.target = "_blank";
+          mapLink.rel = "noopener noreferrer";
+          mapLink.textContent = "Google Maps ↗";
+
+          row.appendChild(brandEl);
+          row.appendChild(distanceEl);
+          row.appendChild(mapLink);
+          section.appendChild(row);
+        });
+
+        var note = document.createElement("p");
+        note.className = "branch-reference-note";
+        note.textContent = (branchLocation.isUserLocation
+          ? "Distancias aproximadas desde tu ubicación."
+          : "Distancias aproximadas desde Ñuñoa, Santiago (ubicación de respaldo).") +
+          " Sucursales de referencia; no confirman stock en vitrina.";
+        section.appendChild(note);
+        return section;
+      }
+
+      function renderBranchReferences() {
+        var details = document.createElement("details");
+        details.className = "branch-disclosure";
+        details.setAttribute("aria-label", "Ver sucursales cercanas");
+
+        var summary = document.createElement("summary");
+        summary.textContent = "Ver sucursales cercanas";
+        details.appendChild(summary);
+
+        var content = document.createElement("div");
+        content.className = "branch-reference-content";
+        content.appendChild(buildBranchReferenceContent());
+        details.appendChild(content);
+        details.addEventListener("toggle", function () {
+          if (details.open) requestBranchLocation();
+        });
+        return details;
+      }
+
+      function requestBranchLocation() {
+        if (branchLocationRequested) return;
+        branchLocationRequested = true;
+        if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) return;
+        navigator.geolocation.getCurrentPosition(function (position) {
+          var latitude = position.coords.latitude;
+          var longitude = position.coords.longitude;
+          if (!isFinite(latitude) || !isFinite(longitude)) return;
+          branchLocation = {
+            latitude: latitude,
+            longitude: longitude,
+            isUserLocation: true
           };
-        });
-
-        storeRows.sort(function (a, b) {
-          if (a.price !== null && b.price === null) return -1;
-          if (a.price === null && b.price !== null) return 1;
-          if (a.price !== null && b.price !== null && a.price !== b.price) return a.price - b.price;
-          return COMPARISON_STORES.indexOf(a.store) - COMPARISON_STORES.indexOf(b.store);
-        });
-
-        var lowestPrice = null;
-        storeRows.forEach(function (entry) {
-          if (entry.price !== null && (lowestPrice === null || entry.price < lowestPrice)) lowestPrice = entry.price;
-        });
-
-        storeRows.forEach(function (entry) {
-          var fallbackUrl = getStoreSearchUrl(entry.store, query);
-          resultsEl.appendChild(renderComparisonRow(entry.store, entry.result, {
-            original: entry.original,
-            cheapest: entry.price !== null && entry.price === lowestPrice,
-            fallbackUrl: entry.original && item.url ? safeHttpUrl(item.url) : fallbackUrl
-          }));
-        });
-      }
-
-      function normalizeWorkerResults(payload, query) {
-        var results = payload && Array.isArray(payload.results) ? payload.results.slice() : [];
-        if (payload && payload.cheapest && !results.some(function (result) {
-          return getStoreKey(result.id || result.name || result.url) === getStoreKey(payload.cheapest.id || payload.cheapest.name || payload.cheapest.url);
-        })) {
-          results.push(payload.cheapest);
-        }
-
-        return COMPARISON_STORES.map(function (store) {
-          for (var i = 0; i < results.length; i++) {
-            var result = results[i];
-            if (getStoreKey(result.id) === store.id || getStoreKey(result.name) === store.id || getStoreKey(result.url) === store.id) {
-              return {
-                id: store.id,
-                name: store.name,
-                title: typeof result.title === "string" ? result.title : "",
-                price: normalizeComparisonPrice(result.price),
-                url: safeHttpUrl(result.url) || getStoreSearchUrl(store, query),
-                status: result.status || (normalizeComparisonPrice(result.price) === null ? "unavailable" : "ok")
-              };
-            }
-          }
-          return {
-            id: store.id,
-            name: store.name,
-            title: "",
-            price: null,
-            url: getStoreSearchUrl(store, query),
-            status: "unavailable"
-          };
-        });
-      }
-
-      function fetchComparison(item, forceRefresh) {
-        var query = getComparisonQuery(item);
-        if (!query) {
-          renderComparison(item, { results: [], error: "empty_query" }, false);
-          return;
-        }
-
-        var cached = !forceRefresh ? getItemComparison(item, query) : null;
-        if (cached) {
-          renderComparison(item, cached, false);
-          return;
-        }
-
-        var requestId = ++comparisonRequestId;
-        renderComparison(item, null, true);
-        fetch(COMPARATOR_URL + "?q=" + encodeURIComponent(query))
-          .then(function (response) {
-            if (!response.ok) throw new Error("HTTP " + response.status);
-            return response.json();
-          })
-          .then(function (payload) {
-            var comparison = {
-              query: query,
-              fetchedAt: new Date().toISOString(),
-              results: normalizeWorkerResults(payload, query),
-              cheapest: payload && payload.cheapest ? payload.cheapest : null,
-              error: ""
-            };
-            item.comparison = comparison;
-            saveItems();
-            if (requestId === comparisonRequestId && activeComparisonItem === item) {
-              renderComparison(item, comparison, false);
-            }
-          })
-          .catch(function (error) {
-            var comparison = {
-              query: query,
-              fetchedAt: new Date().toISOString(),
-              results: normalizeWorkerResults(null, query),
-              cheapest: null,
-              error: error && error.message ? error.message : "request_failed"
-            };
-            item.comparison = comparison;
-            saveItems();
-            if (requestId === comparisonRequestId && activeComparisonItem === item) {
-              renderComparison(item, comparison, false);
-            }
+          document.querySelectorAll(".branch-reference-content").forEach(function (content) {
+            content.innerHTML = "";
+            content.appendChild(buildBranchReferenceContent());
           });
-      }
-
-      function openComparison(item) {
-        activeComparisonItem = item;
-        document.getElementById("comparisonModal").classList.remove("hidden");
-        fetchComparison(item, false);
-      }
-
-      function closeComparison() {
-        comparisonRequestId++;
-        activeComparisonItem = null;
-        document.getElementById("comparisonModal").classList.add("hidden");
+        }, function () {
+          branchLocation = {
+            latitude: fallbackLocation.latitude,
+            longitude: fallbackLocation.longitude,
+            isUserLocation: false
+          };
+        }, {
+          enableHighAccuracy: false,
+          maximumAge: 300000,
+          timeout: 5000
+        });
       }
 
       function parseEntry(rawText) {
@@ -1292,6 +1009,9 @@
         container.innerHTML = "";
 
         items.forEach(function (item) {
+          var entry = document.createElement("div");
+          entry.className = "wishlist-entry";
+
           var card = document.createElement("div");
           card.className = "wish-card" + (item.purchased ? " purchased" : "");
 
@@ -1376,16 +1096,6 @@
           searchLink.className = "btn-search";
           searchLink.textContent = "🔍 Buscar";
 
-          var compareBtn = document.createElement("button");
-          compareBtn.type = "button";
-          compareBtn.className = "btn-compare";
-          compareBtn.textContent = "⚖️";
-          compareBtn.title = "Comparar precios";
-          compareBtn.setAttribute("aria-label", "Comparar precios de " + item.title);
-          compareBtn.addEventListener("click", function () {
-            openComparison(item);
-          });
-
           var delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn-delete";
@@ -1399,14 +1109,15 @@
             render();
           });
 
-          actions.appendChild(compareBtn);
           actions.appendChild(searchLink);
           actions.appendChild(delBtn);
 
           card.appendChild(checkBtn);
           card.appendChild(content);
           card.appendChild(actions);
-          container.appendChild(card);
+          entry.appendChild(card);
+          entry.appendChild(renderBranchReferences());
+          container.appendChild(entry);
         });
       }
 
@@ -1521,20 +1232,8 @@
 
       function init() {
         items = loadItems();
+        document.getElementById("appVersion").textContent = APP_VERSION;
         render();
-
-        document.getElementById("comparisonCloseBtn").addEventListener("click", closeComparison);
-        document.getElementById("comparisonModal").addEventListener("click", function (event) {
-          if (event.target === this) closeComparison();
-        });
-        document.getElementById("comparisonRefreshBtn").addEventListener("click", function () {
-          if (activeComparisonItem) fetchComparison(activeComparisonItem, true);
-        });
-        document.addEventListener("keydown", function (event) {
-          if (event.key === "Escape" && !document.getElementById("comparisonModal").classList.contains("hidden")) {
-            closeComparison();
-          }
-        });
 
         var tabSingle = document.getElementById("tabSingle");
         var tabBulk = document.getElementById("tabBulk");
