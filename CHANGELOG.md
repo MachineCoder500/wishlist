@@ -2,6 +2,16 @@
 
 Este archivo resume los cambios visibles de la aplicación por versión. La sección base reúne cambios anteriores a la primera versión identificada en el código (`v1.2.0`).
 
+## [v1.2.2] - 2026-12-09
+
+### Añadido
+- Botón para tomar o seleccionar una foto y analizar el objeto mediante el Worker de visión.
+- Modal con objeto detectado, búsqueda sugerida, confianza, valores estimados, resultados de tiendas y variantes.
+- Acciones desde el análisis para agregar a la wishlist, comparar precios o consultar sugerencias Top 5.
+
+### Mejorado
+- Compresión de la imagen antes de enviarla y estados claros para carga y errores.
+
 ## [v1.2.1] - 2026-12-09
 
 ### Añadido
