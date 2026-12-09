@@ -2,6 +2,11 @@
 
 Este archivo resume los cambios visibles de la aplicación por versión. La sección base reúne cambios anteriores a la primera versión identificada en el código (`v1.2.0`).
 
+## [v1.2.4] - 2026-12-09
+
+### Añadido
+- Acción para agregar individualmente a la wishlist cada resultado de comparación y de sugerencias Top 5, sin cerrar el modal.
+
 ## [v1.2.3] - 2026-12-09
 
 ### Mejorado

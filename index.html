@@ -713,6 +713,20 @@
       cursor: pointer;
     }
 
+    .wishlist-result-add {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 5px;
+      padding: 5px 8px;
+      background: #ffffff;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .btn-model-suggestions {
       width: 34px;
       height: 34px;
@@ -1268,7 +1282,7 @@
 
   <script>
     (function () {
-      const APP_VERSION = "v1.2.3";
+      const APP_VERSION = "v1.2.4";
       const WORKER_URL = "https://wishlist-price-comparator.molinas87.workers.dev";
       const VISION_WORKER_URL = "https://wishlist-vision-analyzer.molinas87.workers.dev";
       var STORAGE_KEY = "mi_wishlist_items_v2";
@@ -1678,9 +1692,11 @@
                 selectSuggestedModel(suggestion.title);
               });
 
+              var addButton = createWishlistResultButton(suggestion.title, suggestion.url);
               info.appendChild(name);
               info.appendChild(price);
               info.appendChild(link);
+              info.appendChild(addButton);
               row.appendChild(info);
               row.appendChild(button);
               list.appendChild(row);
@@ -2178,6 +2194,7 @@
           link.textContent = "Ver oferta ↗";
           info.appendChild(link);
         }
+        info.appendChild(createWishlistResultButton(title || activeComparisonQuery, url));
 
         var priceEl = document.createElement("span");
         priceEl.className = "price-comparison-price";
@@ -2185,6 +2202,37 @@
         row.appendChild(info);
         row.appendChild(priceEl);
         return row;
+      }
+
+      function addResultToWishlist(title, url) {
+        var cleanTitle = typeof title === "string" ? title.trim() : "";
+        var cleanUrl = safeHttpUrl(url);
+        if (!cleanTitle && !cleanUrl) {
+          showToast("Este resultado no tiene nombre ni enlace para agregar");
+          return;
+        }
+        var entry = parseEntry(cleanUrl || cleanTitle);
+        if (!entry) {
+          showToast("No se pudo agregar este resultado");
+          return;
+        }
+        if (cleanTitle) entry.title = cleanTitle;
+        items.unshift(entry);
+        saveItems();
+        render();
+        showToast("Agregado a tu Wishlist");
+      }
+
+      function createWishlistResultButton(title, url) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "wishlist-result-add";
+        button.textContent = "＋ Agregar a Wishlist";
+        button.setAttribute("aria-label", "Agregar " + (title || "este resultado") + " a la Wishlist");
+        button.addEventListener("click", function () {
+          addResultToWishlist(title, url);
+        });
+        return button;
       }
 
       function openPriceComparison(query) {
