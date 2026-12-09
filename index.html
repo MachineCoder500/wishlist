@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#6d28d9" />
+  <title>Mi Lista de Deseos (Wishlist)</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 138px;
+    }
+
+    .app-container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* Header Banner */
+    .header-banner {
+      background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+      border-radius: 24px;
+      padding: 20px 20px 38px;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .btn-clear {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-clear:active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .counter-pill {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Input Card */
+    .input-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 14px;
+      margin: -24px 8px 18px;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .single-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .bulk-textarea {
+      width: 100%;
+      min-height: 108px;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .bulk-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-add:active {
+      background: var(--primary-hover);
+      transform: scale(0.98);
+    }
+
+    .btn-add-full {
+      width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--card);
+      border: 2px dashed #d1d5db;
+      border-radius: 22px;
+      padding: 40px 24px;
+      text-align: center;
+      margin: 0 8px;
+    }
+
+    .empty-icon {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+    }
+
+    .empty-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .empty-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* List Items */
+    .wishlist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 8px;
+    }
+
+    .wish-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+      transition: opacity 0.15s ease;
+    }
+
+    .wish-card.purchased {
+      opacity: 0.62;
+      background: #f9fafb;
+    }
+
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: transparent;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .wish-card.purchased .check-circle {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .wish-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wish-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .wish-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: normal;
+      overflow-wrap: break-word;
+      text-decoration: none;
+    }
+
+    a.wish-title {
+      color: #3730a3;
+      text-decoration: underline;
+      text-decoration-color: rgba(79, 70, 229, 0.45);
+      text-underline-offset: 2px;
+    }
+
+    .wish-card.purchased .wish-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .btn-edit {
+      background: transparent;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .domain-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wish-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-search {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-size: 1.15rem;
+      padding: 6px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .btn-delete:active {
+      color: var(--danger);
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    .bottom-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .toggles-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .share-buttons-row {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr 0.8fr;
+      gap: 8px;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-wa:active {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:active {
+      background: #e5e7eb;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-container">
+    <header class="header-banner">
+      <div class="header-top">
+        <h1 class="header-title">🎁 Mi Wishlist</h1>
+        <button type="button" id="clearAllBtn" class="btn-clear">🗑️ Vaciar</button>
+      </div>
+      <div id="counterPill" class="counter-pill">0 elementos</div>
+    </header>
+
+    <section class="input-card">
+      <div class="mode-tabs">
+        <button type="button" id="tabSingle" class="tab-btn active">+ Un artículo / link</button>
+        <button type="button" id="tabBulk" class="tab-btn">≡ Pegar varios</button>
+      </div>
+
+      <div id="singleMode">
+        <div class="single-input-row">
+          <input
+            type="text"
+            id="singleInput"
+            class="text-input"
+            placeholder="Escribe un deseo o pega un link..."
+            autocomplete="off"
+          />
+          <button type="button" id="addSingleBtn" class="btn-add">Agregar</button>
+        </div>
+      </div>
+
+      <div id="bulkMode" class="hidden">
+        <textarea
+          id="bulkInput"
+          class="bulk-textarea"
+          placeholder="Pega varios enlaces o deseos (uno por línea)..."
+        ></textarea>
+        <button type="button" id="addBulkBtn" class="btn-add btn-add-full">Agregar todos</button>
+      </div>
+    </section>
+
+    <main>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">🛍️</div>
+        <h2 class="empty-title">Tu lista está vacía</h2>
+        <p class="empty-desc">
+          Agrega el nombre de un producto o pega el enlace directo de una tienda.
+        </p>
+      </div>
+
+      <div id="wishlistContainer" class="wishlist-items"></div>
+    </main>
+  </div>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="toggles-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="noPreviewToggle" checked />
+          <span>Sin foto de preview</span>
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="omitPurchasedToggle" checked />
+          <span>Omitir tachados</span>
+        </label>
+      </div>
+
+      <div class="share-buttons-row">
+        <button type="button" id="shareWaBtn" class="btn-wa">Compartir WhatsApp</button>
+        <button type="button" id="copyTextBtn" class="btn-secondary">📋 Copiar</button>
+        <button type="button" id="copyRichBtn" class="btn-secondary">🔗 Link</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "mi_wishlist_items_v2";
+      var memoryFallback = [];
+      var items = [];
+
+      var KNOWN_PART_NUMBERS = {
+        "MQLK3BE/A": "Audífonos Beats Studio Buds + Cancelación de Ruido - Transparente",
+        "MQLK3BE": "Audífonos Beats Studio Buds + Cancelación de Ruido - Transparente",
+        "MQLH3BE/A": "Audífonos Beats Studio Buds + Cancelación de Ruido - Negro / Dorado",
+        "MQLH3BE": "Audífonos Beats Studio Buds + Cancelación de Ruido - Negro / Dorado",
+        "MQLJ3BE/A": "Audífonos Beats Studio Buds + Cancelación de Ruido - Marfil",
+        "MQLJ3BE": "Audífonos Beats Studio Buds + Cancelación de Ruido - Marfil",
+        "MTJV3BE/A": "AirPods Pro (2.ª generación) con estuche MagSafe (USB-C)",
+        "MTJV3BE": "AirPods Pro (2.ª generación) con estuche MagSafe (USB-C)",
+        "MXP63BE/A": "AirPods 4",
+        "MXP63BE": "AirPods 4",
+        "MXP93BE/A": "AirPods 4 con Cancelación Activa de Ruido",
+        "MXP93BE": "AirPods 4 con Cancelación Activa de Ruido",
+        "MWW43BE/A": "AirPods Max - Medianoche",
+        "MWW43BE": "AirPods Max - Medianoche",
+        "MX532BE/A": "Apple AirTag (1 unidad)",
+        "MX532BE": "Apple AirTag (1 unidad)",
+        "MX542BE/A": "Apple AirTag (Pack de 4)",
+        "MX542BE": "Apple AirTag (Pack de 4)",
+        "MUWA3BE/A": "Apple Pencil (USB-C)",
+        "MUWA3BE": "Apple Pencil (USB-C)",
+        "MX2D3AM/A": "Apple Pencil Pro",
+        "MX2D3AM": "Apple Pencil Pro"
+      };
+
+      function showToast(msg) {
+        var toast = document.getElementById("toast");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      function loadItems() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              memoryFallback = parsed;
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return memoryFallback;
+      }
+
+      function saveItems() {
+        memoryFallback = items.slice();
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
+      }
+
+      function resolveKnownPartNumber(text) {
+        if (!text) return null;
+        var clean = String(text).trim().toUpperCase();
+        if (KNOWN_PART_NUMBERS[clean]) {
+          return KNOWN_PART_NUMBERS[clean];
+        }
+        var withoutSlash = clean.replace(/\/[A-Z0-9]+$/, "");
+        if (KNOWN_PART_NUMBERS[withoutSlash]) {
+          return KNOWN_PART_NUMBERS[withoutSlash];
+        }
+        return null;
+      }
+
+      function unwrapRedirectUrl(rawUrl) {
+        try {
+          var parsed = new URL(rawUrl);
+          var host = parsed.hostname.toLowerCase();
+          if (host.indexOf("google.") !== -1) {
+            var q = parsed.searchParams.get("q") || parsed.searchParams.get("url");
+            if (q && /^https?:\/\//i.test(q.trim())) {
+              return q.trim();
+            }
+          }
+        } catch (e) {}
+        return rawUrl;
+      }
+
+      function toTitleCase(str) {
+        return str
+          .split(/\s+/)
+          .filter(Boolean)
+          .map(function (word) {
+            if (/^\d+(x\d+)?(cm|mm|ml|gr|kg|gb|tb)?$/i.test(word)) {
+              return word.toLowerCase();
+            }
+            return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+          })
+          .join(" ");
+      }
+
+      function extractProductNameFromUrl(urlStr) {
+        try {
+          var parsed = new URL(urlStr);
+          var pathParts = parsed.pathname.split("/").filter(Boolean);
+
+          // Revisar coincidencia directa de SKU / Part Number en segmentos de ruta
+          for (var i = pathParts.length - 1; i >= 0; i--) {
+            var seg = decodeURIComponent(pathParts[i]);
+            var twoPart = i > 0 ? decodeURIComponent(pathParts[i - 1]) + "/" + seg : seg;
+            var knownPair = resolveKnownPartNumber(twoPart);
+            if (knownPair) return knownPair;
+            var knownSingle = resolveKnownPartNumber(seg);
+            if (knownSingle) return knownSingle;
+          }
+
+          // Filtrar segmentos técnicos o genéricos
+          var filtered = pathParts.filter(function (seg) {
+            var s = seg.toLowerCase();
+            if (s.length <= 2) return false;
+            if (/^(cl|es|en|us|ar|mx|co|pe|br|product|products|producto|productos|xc|shop|item|p|dp|gp|detail|falabella-cl)$/.test(s)) {
+              return false;
+            }
+            if (/^(prod|sku)\d+$/i.test(s)) return false;
+            if (/^\d+$/.test(s)) return false;
+            return true;
+          });
+
+          var candidate = filtered.length > 0 ? filtered[filtered.length - 1] : "";
+          candidate = decodeURIComponent(candidate)
+            .replace(/\.(html?|php|aspx?)$/i, "")
+            .replace(/-p\d{5,}$/i, "");
+
+          var knownFromCandidate = resolveKnownPartNumber(candidate);
+          if (knownFromCandidate) return knownFromCandidate;
+
+          var cleaned = candidate.replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim();
+          if (cleaned.length >= 2) {
+            return toTitleCase(cleaned);
+          }
+
+          return parsed.hostname.replace(/^www\./i, "");
+        } catch (e) {
+          return urlStr;
+        }
+      }
+
+      function getCleanDomain(urlStr) {
+        try {
+          var parsed = new URL(urlStr);
+          return parsed.hostname.replace(/^www\./i, "");
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function stripProtocol(urlStr) {
+        return urlStr.replace(/^https?:\/\//i, "");
+      }
+
+      function parseEntry(rawText) {
+        var trimmed = String(rawText || "").trim();
+        if (!trimmed) return null;
+
+        var urlMatch = trimmed.match(/(https?:\/\/[^\s]+|www\.[^\s]+)/i);
+        if (urlMatch) {
+          var foundUrl = urlMatch[0];
+          if (!/^https?:\/\//i.test(foundUrl)) {
+            foundUrl = "https://" + foundUrl;
+          }
+          foundUrl = unwrapRedirectUrl(foundUrl);
+
+          var textWithoutUrl = trimmed.replace(urlMatch[0], "").replace(/^[-–—:|•*]+|[-–—:|•*]+$/g, "").trim();
+          var title = textWithoutUrl || extractProductNameFromUrl(foundUrl);
+
+          return {
+            id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            title: title,
+            url: foundUrl,
+            domain: getCleanDomain(foundUrl),
+            purchased: false
+          };
+        }
+
+        var knownDirect = resolveKnownPartNumber(trimmed);
+        return {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          title: knownDirect || trimmed,
+          url: "",
+          domain: "",
+          purchased: false
+        };
+      }
+
+      function render() {
+        var container = document.getElementById("wishlistContainer");
+        var emptyState = document.getElementById("emptyState");
+        var counterPill = document.getElementById("counterPill");
+
+        counterPill.textContent = items.length === 1 ? "1 elemento" : items.length + " elementos";
+
+        if (items.length === 0) {
+          emptyState.classList.remove("hidden");
+          container.innerHTML = "";
+          return;
+        }
+
+        emptyState.classList.add("hidden");
+        container.innerHTML = "";
+
+        items.forEach(function (item) {
+          var card = document.createElement("div");
+          card.className = "wish-card" + (item.purchased ? " purchased" : "");
+
+          var checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.className = "check-circle";
+          checkBtn.textContent = "✓";
+          checkBtn.title = "Marcar como comprado";
+          checkBtn.addEventListener("click", function () {
+            item.purchased = !item.purchased;
+            saveItems();
+            render();
+          });
+
+          var content = document.createElement("div");
+          content.className = "wish-content";
+
+          var titleRow = document.createElement("div");
+          titleRow.className = "wish-title-row";
+
+          var titleEl;
+          if (item.url) {
+            titleEl = document.createElement("a");
+            titleEl.href = item.url;
+            titleEl.target = "_blank";
+            titleEl.rel = "noopener noreferrer";
+          } else {
+            titleEl = document.createElement("span");
+          }
+          titleEl.className = "wish-title";
+          titleEl.textContent = item.title;
+
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn-edit";
+          editBtn.textContent = "✏️";
+          editBtn.title = "Editar nombre";
+          editBtn.addEventListener("click", function () {
+            var updated = window.prompt("Editar nombre del producto:", item.title);
+            if (updated !== null && updated.trim() !== "") {
+              item.title = updated.trim();
+              saveItems();
+              render();
+            }
+          });
+
+          titleRow.appendChild(titleEl);
+          titleRow.appendChild(editBtn);
+          content.appendChild(titleRow);
+
+          if (item.url && item.domain) {
+            var domainLink = document.createElement("a");
+            domainLink.href = item.url;
+            domainLink.target = "_blank";
+            domainLink.rel = "noopener noreferrer";
+            domainLink.className = "domain-badge";
+            domainLink.textContent = "↗ " + item.domain;
+            content.appendChild(domainLink);
+          }
+
+          var actions = document.createElement("div");
+          actions.className = "wish-actions";
+
+          var searchLink = document.createElement("a");
+          searchLink.href = "https://www.google.com/search?q=" + encodeURIComponent(item.title);
+          searchLink.target = "_blank";
+          searchLink.rel = "noopener noreferrer";
+          searchLink.className = "btn-search";
+          searchLink.textContent = "🔍 Buscar";
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-delete";
+          delBtn.textContent = "✕";
+          delBtn.title = "Eliminar";
+          delBtn.addEventListener("click", function () {
+            items = items.filter(function (x) {
+              return x.id !== item.id;
+            });
+            saveItems();
+            render();
+          });
+
+          actions.appendChild(searchLink);
+          actions.appendChild(delBtn);
+
+          card.appendChild(checkBtn);
+          card.appendChild(content);
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      }
+
+      function getFilteredItems() {
+        var omitPurchased = document.getElementById("omitPurchasedToggle").checked;
+        return items.filter(function (item) {
+          return !omitPurchased || !item.purchased;
+        });
+      }
+
+      function buildPlainShareText() {
+        var list = getFilteredItems();
+        if (list.length === 0) return "";
+        var noPreview = document.getElementById("noPreviewToggle").checked;
+
+        var lines = ["🎁 *Mi Lista de Deseos (Wishlist):*", ""];
+        list.forEach(function (item) {
+          var prefix = item.purchased ? "• ~" + item.title + "~" : "• *" + item.title + "*";
+          lines.push(prefix);
+          if (item.url) {
+            lines.push("  " + (noPreview ? stripProtocol(item.url) : item.url));
+          }
+          lines.push("");
+        });
+        return lines.join("\n").trim();
+      }
+
+      function buildRichHtml() {
+        var list = getFilteredItems();
+        if (list.length === 0) return "";
+        var htmlItems = list
+          .map(function (item) {
+            var safeTitle = item.title
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+            if (item.url) {
+              return '<li><a href="' + item.url + '">' + safeTitle + "</a></li>";
+            }
+            return "<li>" + safeTitle + "</li>";
+          })
+          .join("");
+        return "<p><strong>🎁 Mi Lista de Deseos (Wishlist):</strong></p><ul>" + htmlItems + "</ul>";
+      }
+
+      function addSingleItem() {
+        var input = document.getElementById("singleInput");
+        var entry = parseEntry(input.value);
+        if (!entry) {
+          showToast("Escribe un producto o pega un enlace");
+          return;
+        }
+        items.unshift(entry);
+        saveItems();
+        render();
+        input.value = "";
+        showToast("Agregado a tu Wishlist");
+      }
+
+      function addBulkItems() {
+        var textarea = document.getElementById("bulkInput");
+        var lines = textarea.value.split(/\r?\n/).map(function (l) {
+          return l.trim();
+        }).filter(Boolean);
+
+        if (lines.length === 0) {
+          showToast("Pega al menos un enlace o producto");
+          return;
+        }
+
+        var addedCount = 0;
+        for (var i = lines.length - 1; i >= 0; i--) {
+          var parsed = parseEntry(lines[i]);
+          if (parsed) {
+            items.unshift(parsed);
+            addedCount++;
+          }
+        }
+
+        saveItems();
+        render();
+        textarea.value = "";
+        showToast(addedCount + " elementos agregados");
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Lista copiada al portapapeles");
+        } catch (e) {
+          showToast("No se pudo copiar");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function init() {
+        items = loadItems();
+        render();
+
+        var tabSingle = document.getElementById("tabSingle");
+        var tabBulk = document.getElementById("tabBulk");
+        var singleMode = document.getElementById("singleMode");
+        var bulkMode = document.getElementById("bulkMode");
+        var singleInput = document.getElementById("singleInput");
+
+        tabSingle.addEventListener("click", function () {
+          tabSingle.classList.add("active");
+          tabBulk.classList.remove("active");
+          singleMode.classList.remove("hidden");
+          bulkMode.classList.add("hidden");
+        });
+
+        tabBulk.addEventListener("click", function () {
+          tabBulk.classList.add("active");
+          tabSingle.classList.remove("active");
+          bulkMode.classList.remove("hidden");
+          singleMode.classList.add("hidden");
+        });
+
+        document.getElementById("addSingleBtn").addEventListener("click", addSingleItem);
+        singleInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            addSingleItem();
+          }
+        });
+
+        document.getElementById("addBulkBtn").addEventListener("click", addBulkItems);
+
+        document.getElementById("clearAllBtn").addEventListener("click", function () {
+          if (items.length === 0) return;
+          if (window.confirm("¿Vaciar toda la lista de deseos?")) {
+            items = [];
+            saveItems();
+            render();
+            showToast("Lista vaciada");
+          }
+        });
+
+        document.getElementById("shareWaBtn").addEventListener("click", function () {
+          var text = buildPlainShareText();
+          if (!text) {
+            showToast("No hay elementos para compartir");
+            return;
+          }
+          var waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+          window.open(waUrl, "_blank");
+        });
+
+        document.getElementById("copyTextBtn").addEventListener("click", function () {
+          var text = buildPlainShareText();
+          if (!text) {
+            showToast("No hay elementos para copiar");
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast("Lista copiada para WhatsApp");
+            }).catch(function () {
+              fallbackCopy(text);
+            });
+          } else {
+            fallbackCopy(text);
+          }
+        });
+
+        document.getElementById("copyRichBtn").addEventListener("click", function () {
+          var plain = buildPlainShareText();
+          var html = buildRichHtml();
+          if (!plain) {
+            showToast("No hay elementos para copiar");
+            return;
+          }
+          if (navigator.clipboard && window.ClipboardItem) {
+            try {
+              var item = new ClipboardItem({
+                "text/html": new Blob([html], { type: "text/html" }),
+                "text/plain": new Blob([plain], { type: "text/plain" })
+              });
+              navigator.clipboard.write([item]).then(function () {
+                showToast("Copiado con hipervínculos");
+              }).catch(function () {
+                fallbackCopy(plain);
+              });
+              return;
+            } catch (e) {}
+          }
+          fallbackCopy(plain);
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
