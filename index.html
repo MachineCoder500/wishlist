@@ -851,6 +851,58 @@
       cursor: wait;
       opacity: 0.65;
     }
+
+    .price-range-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .price-range-field {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 4px;
+      color: #4b5563;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .price-range-input {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 9px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .price-range-apply {
+      min-height: 36px;
+      padding: 8px 11px;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    @media (max-width: 360px) {
+      .price-range-bar {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .price-range-apply {
+        grid-column: 1 / -1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -862,6 +914,17 @@
         <button type="button" id="modelSuggestionsCloseBtn" class="model-suggestions-close" aria-label="Cerrar sugerencias">×</button>
       </header>
       <p id="modelSuggestionsNote" class="model-suggestions-note"></p>
+      <div class="price-range-bar">
+        <label class="price-range-field" for="suggestionsMinInput">
+          Mín $
+          <input type="number" id="suggestionsMinInput" class="price-range-input" min="0" step="1" inputmode="numeric" placeholder="Sin mínimo" />
+        </label>
+        <label class="price-range-field" for="suggestionsMaxInput">
+          Máx $
+          <input type="number" id="suggestionsMaxInput" class="price-range-input" min="0" step="1" inputmode="numeric" placeholder="Sin máximo" />
+        </label>
+        <button type="button" id="suggestionsApplyRangeBtn" class="price-range-apply">Buscar</button>
+      </div>
       <div id="modelSuggestionsList" class="model-suggestions-list"></div>
     </section>
   </div>
@@ -872,6 +935,17 @@
         <button type="button" id="priceComparisonCloseBtn" class="price-comparison-close" aria-label="Cerrar comparador">×</button>
       </header>
       <p id="priceComparisonSummary" class="price-comparison-summary"></p>
+      <div class="price-range-bar">
+        <label class="price-range-field" for="comparisonMinInput">
+          Mín $
+          <input type="number" id="comparisonMinInput" class="price-range-input" min="0" step="1" inputmode="numeric" placeholder="Sin mínimo" />
+        </label>
+        <label class="price-range-field" for="comparisonMaxInput">
+          Máx $
+          <input type="number" id="comparisonMaxInput" class="price-range-input" min="0" step="1" inputmode="numeric" placeholder="Sin máximo" />
+        </label>
+        <button type="button" id="comparisonApplyRangeBtn" class="price-range-apply">Comparar</button>
+      </div>
       <div id="priceComparisonResults" class="price-comparison-results" aria-live="polite"></div>
       <button type="button" id="priceComparisonRefreshBtn" class="price-comparison-refresh">↻ Actualizar precios</button>
     </section>
@@ -954,13 +1028,14 @@
 
   <script>
     (function () {
-      const APP_VERSION = "v1.2.0";
+      const APP_VERSION = "v1.2.1";
       const WORKER_URL = "https://wishlist-price-comparator.molinas87.workers.dev";
       var STORAGE_KEY = "mi_wishlist_items_v2";
       var memoryFallback = [];
       var items = [];
       var suggestionRequestId = 0;
       var comparisonRequestId = 0;
+      var activeSuggestionsQuery = "";
       var activeComparisonQuery = "";
       var fallbackLocation = { latitude: -33.4569, longitude: -70.5975 };
       var branchLocation = {
@@ -1137,10 +1212,8 @@
         return urlStr.replace(/^https?:\/\//i, "");
       }
 
-      function isGenericSearch(text) {
-        var value = String(text || "").trim();
-        var words = value.split(/\s+/).filter(Boolean);
-        return words.length >= 2 && !/\d/.test(value);
+      function hasSuggestionQuery(text) {
+        return String(text || "").trim().length > 0;
       }
 
       function safeHttpUrl(url) {
@@ -1160,6 +1233,60 @@
         if (!digits) return null;
         var parsed = Number(digits);
         return isFinite(parsed) ? parsed : null;
+      }
+
+      function readPriceRange(minId, maxId) {
+        var minInput = document.getElementById(minId);
+        var maxInput = document.getElementById(maxId);
+        function readValue(input) {
+          var value = input.value.trim();
+          if (!value) return null;
+          var number = Number(value);
+          return isFinite(number) && number >= 0 ? number : null;
+        }
+
+        var minPrice = readValue(minInput);
+        var maxPrice = readValue(maxInput);
+        if (minPrice !== null && maxPrice !== null && minPrice > maxPrice) {
+          var previousMin = minPrice;
+          minPrice = maxPrice;
+          maxPrice = previousMin;
+          minInput.value = String(minPrice);
+          maxInput.value = String(maxPrice);
+        }
+        return { minPrice: minPrice, maxPrice: maxPrice };
+      }
+
+      function hasPriceRange(range) {
+        return range.minPrice !== null || range.maxPrice !== null;
+      }
+
+      function isPriceWithinRange(price, range) {
+        if (!hasPriceRange(range)) return true;
+        var numericPrice = normalizeWorkerPrice(price);
+        if (numericPrice === null) return false;
+        if (range.minPrice !== null && numericPrice < range.minPrice) return false;
+        if (range.maxPrice !== null && numericPrice > range.maxPrice) return false;
+        return true;
+      }
+
+      function buildWorkerUrl(baseParams) {
+        var params = new URLSearchParams();
+        Object.keys(baseParams).forEach(function (key) {
+          var value = baseParams[key];
+          if (value === null || typeof value === "undefined" || value === "") return;
+          if ((key === "minPrice" || key === "maxPrice") &&
+              (typeof value !== "number" || !isFinite(value) || value < 0)) return;
+          params.set(key, String(value));
+        });
+        return WORKER_URL + "?" + params.toString();
+      }
+
+      function formatPriceRange(range) {
+        if (!hasPriceRange(range)) return "";
+        var minText = range.minPrice === null ? "sin mínimo" : formatWorkerPrice(range.minPrice);
+        var maxText = range.maxPrice === null ? "sin máximo" : formatWorkerPrice(range.maxPrice);
+        return "Rango aplicado: " + minText + " – " + maxText + " CLP.";
       }
 
       function formatWorkerPrice(price) {
@@ -1189,16 +1316,25 @@
       }
 
       function openModelSuggestions(query) {
+        activeSuggestionsQuery = String(query || "").trim();
         var list = document.getElementById("modelSuggestionsList");
         var note = document.getElementById("modelSuggestionsNote");
         var modal = document.getElementById("modelSuggestionsModal");
+        var range = readPriceRange("suggestionsMinInput", "suggestionsMaxInput");
+        var rangeLabel = formatPriceRange(range);
         var requestId = ++suggestionRequestId;
-        document.getElementById("modelSuggestionsTitle").textContent = "💡 Modelos sugeridos: " + query;
+        document.getElementById("modelSuggestionsTitle").textContent = "💡 Modelos sugeridos: " + activeSuggestionsQuery;
         list.innerHTML = "";
-        note.textContent = "Buscando modelos y precios reales para esta consulta…";
+        note.textContent = "Buscando modelos y precios reales para esta consulta…" +
+          (rangeLabel ? " " + rangeLabel : "");
         modal.classList.remove("hidden");
 
-        fetch(WORKER_URL + "?q=" + encodeURIComponent(query) + "&mode=top5")
+        fetch(buildWorkerUrl({
+          q: activeSuggestionsQuery,
+          mode: "top5",
+          minPrice: range.minPrice,
+          maxPrice: range.maxPrice
+        }))
           .then(function (response) {
             if (!response.ok) throw new Error("HTTP " + response.status);
             return response.json();
@@ -1206,7 +1342,7 @@
           .then(function (payload) {
             if (requestId !== suggestionRequestId) return;
             var suggestions = payload && Array.isArray(payload.top5) ? payload.top5 : [];
-            var validSuggestions = suggestions.map(function (suggestion) {
+            var validCandidates = suggestions.map(function (suggestion) {
               return {
                 title: suggestion && typeof suggestion.title === "string" ? suggestion.title.trim() : "",
                 price: normalizeWorkerPrice(suggestion && suggestion.price),
@@ -1215,17 +1351,25 @@
               };
             }).filter(function (suggestion) {
               return suggestion.title && suggestion.price !== null && suggestion.store && suggestion.url;
+            });
+            var validSuggestions = validCandidates.filter(function (suggestion) {
+              return isPriceWithinRange(suggestion.price, range);
             }).sort(function (a, b) {
               return a.price - b.price;
             }).slice(0, 5);
 
             list.innerHTML = "";
             if (validSuggestions.length === 0) {
-              note.textContent = "El Worker no devolvió modelos con precio y enlace válidos para esta búsqueda.";
+              note.textContent = hasPriceRange(range) && validCandidates.length
+                ? "Ningún modelo devuelto quedó dentro del rango solicitado. " + rangeLabel
+                : "El Worker no devolvió modelos con precio y enlace válidos para esta búsqueda." +
+                  (rangeLabel ? " " + rangeLabel : "");
               return;
             }
 
-            note.textContent = "Resultados reales del Worker, ordenados por precio. Los valores y enlaces pueden cambiar en la tienda.";
+            note.textContent = "Resultados reales del Worker, ordenados por precio." +
+              (rangeLabel ? " " + rangeLabel : "") +
+              " Los valores y enlaces pueden cambiar en la tienda.";
             validSuggestions.forEach(function (suggestion, index) {
               var row = document.createElement("article");
               row.className = "model-suggestion";
@@ -1319,15 +1463,22 @@
         var summary = document.getElementById("priceComparisonSummary");
         var results = document.getElementById("priceComparisonResults");
         var refresh = document.getElementById("priceComparisonRefreshBtn");
+        var range = readPriceRange("comparisonMinInput", "comparisonMaxInput");
+        var rangeLabel = formatPriceRange(range);
         var requestId = ++comparisonRequestId;
 
         title.textContent = "⚖️ Comparar precios: " + activeComparisonQuery;
-        summary.textContent = "Consultando Falabella, Paris y Ripley…";
+        summary.textContent = "Consultando Falabella, Paris y Ripley…" +
+          (rangeLabel ? " " + rangeLabel : "");
         results.innerHTML = '<div class="price-comparison-state">Consultando precios…</div>';
         refresh.disabled = true;
         modal.classList.remove("hidden");
 
-        fetch(WORKER_URL + "?q=" + encodeURIComponent(activeComparisonQuery))
+        fetch(buildWorkerUrl({
+          q: activeComparisonQuery,
+          minPrice: range.minPrice,
+          maxPrice: range.maxPrice
+        }))
           .then(function (response) {
             if (!response.ok) throw new Error("HTTP " + response.status);
             return response.json();
@@ -1338,16 +1489,6 @@
 
             var cheapest = payload && payload.cheapest ? payload.cheapest : null;
             var cheapestPrice = normalizeWorkerPrice(cheapest && cheapest.price);
-            if (cheapest && cheapestPrice !== null) {
-              results.appendChild(renderPriceComparisonRow(
-                cheapest.name || cheapest.store || cheapest.id || "Tienda",
-                cheapest.title,
-                cheapestPrice,
-                safeHttpUrl(cheapest.url),
-                true
-              ));
-            }
-
             var storeResults = payload && Array.isArray(payload.results) ? payload.results.slice() : [];
             storeResults = storeResults.map(function (result) {
               return {
@@ -1356,14 +1497,47 @@
                 price: normalizeWorkerPrice(result && result.price),
                 url: safeHttpUrl(result && result.url)
               };
-            }).sort(function (a, b) {
+            });
+
+            var filteredStoreResults = hasPriceRange(range)
+              ? storeResults.filter(function (result) {
+                return isPriceWithinRange(result.price, range);
+              })
+              : storeResults.slice();
+            filteredStoreResults.sort(function (a, b) {
               if (a.price !== null && b.price === null) return -1;
               if (a.price === null && b.price !== null) return 1;
               if (a.price !== null && b.price !== null && a.price !== b.price) return a.price - b.price;
               return 0;
             });
 
-            storeResults.forEach(function (result) {
+            var cheapestCandidates = filteredStoreResults.filter(function (result) {
+              return result.price !== null;
+            });
+            if (cheapest && cheapestPrice !== null && isPriceWithinRange(cheapestPrice, range)) {
+              cheapestCandidates.push({
+                store: cheapest.name || cheapest.store || cheapest.id || "Tienda",
+                title: typeof cheapest.title === "string" ? cheapest.title : "",
+                price: cheapestPrice,
+                url: safeHttpUrl(cheapest.url)
+              });
+            }
+            cheapestCandidates.sort(function (a, b) {
+              return a.price - b.price;
+            });
+            var cheapestResult = cheapestCandidates.length ? cheapestCandidates[0] : null;
+
+            if (cheapestResult) {
+              results.appendChild(renderPriceComparisonRow(
+                cheapestResult.store,
+                cheapestResult.title,
+                cheapestResult.price,
+                cheapestResult.url,
+                true
+              ));
+            }
+
+            filteredStoreResults.forEach(function (result) {
               results.appendChild(renderPriceComparisonRow(
                 result.store,
                 result.title,
@@ -1373,12 +1547,17 @@
               ));
             });
 
-            if (!cheapest || cheapestPrice === null) {
+            if (hasPriceRange(range) && !cheapestResult) {
+              summary.textContent = "Ninguna oferta quedó dentro del rango solicitado. " + rangeLabel;
+              results.innerHTML = '<div class="price-comparison-state">No se encontraron precios válidos dentro del rango aplicado.</div>';
+            } else if (hasPriceRange(range)) {
+              summary.textContent = rangeLabel + " Oferta más económica dentro del rango:";
+            } else if (!cheapestResult) {
               summary.textContent = "El Worker no informó una oferta más económica con precio válido.";
             } else {
               summary.textContent = "Oferta más económica informada por el Worker:";
             }
-            if (storeResults.length === 0 && (!cheapest || cheapestPrice === null)) {
+            if (filteredStoreResults.length === 0 && !cheapestResult && !hasPriceRange(range)) {
               results.innerHTML = '<div class="price-comparison-state">El Worker no devolvió resultados para esta búsqueda.</div>';
             }
             refresh.disabled = false;
@@ -1663,7 +1842,7 @@
           });
 
           var suggestionBtn = null;
-          if (isGenericSearch(item.title)) {
+          if (hasSuggestionQuery(item.title)) {
             suggestionBtn = document.createElement("button");
             suggestionBtn.type = "button";
             suggestionBtn.className = "btn-model-suggestions";
@@ -1822,6 +2001,12 @@
         document.getElementById("priceComparisonCloseBtn").addEventListener("click", closePriceComparison);
         document.getElementById("priceComparisonModal").addEventListener("click", function (event) {
           if (event.target === this) closePriceComparison();
+        });
+        document.getElementById("suggestionsApplyRangeBtn").addEventListener("click", function () {
+          if (activeSuggestionsQuery) openModelSuggestions(activeSuggestionsQuery);
+        });
+        document.getElementById("comparisonApplyRangeBtn").addEventListener("click", function () {
+          if (activeComparisonQuery) openPriceComparison(activeComparisonQuery);
         });
         document.getElementById("priceComparisonRefreshBtn").addEventListener("click", function () {
           if (activeComparisonQuery) openPriceComparison(activeComparisonQuery);
