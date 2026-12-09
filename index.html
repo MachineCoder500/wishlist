@@ -301,6 +301,22 @@
       text-underline-offset: 2px;
     }
 
+    .btn-hot {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      opacity: 0.35;
+      filter: grayscale(1);
+    }
+
+    .btn-hot.active {
+      opacity: 1;
+      filter: none;
+    }
+
     .wish-card.purchased .wish-title {
       text-decoration: line-through;
       color: var(--text-muted);
@@ -744,6 +760,7 @@
             title: title,
             url: foundUrl,
             domain: getCleanDomain(foundUrl),
+            hot: false,
             purchased: false
           };
         }
@@ -754,6 +771,7 @@
           title: knownDirect || trimmed,
           url: "",
           domain: "",
+          hot: false,
           purchased: false
         };
       }
@@ -807,6 +825,19 @@
           titleEl.className = "wish-title";
           titleEl.textContent = item.title;
 
+          var hotBtn = document.createElement("button");
+          hotBtn.type = "button";
+          hotBtn.className = "btn-hot" + (item.hot ? " active" : "");
+          hotBtn.textContent = "🔥";
+          hotBtn.title = item.hot ? "Quitar prioridad hot" : "Marcar como hot";
+          hotBtn.setAttribute("aria-label", hotBtn.title);
+          hotBtn.setAttribute("aria-pressed", item.hot ? "true" : "false");
+          hotBtn.addEventListener("click", function () {
+            item.hot = !item.hot;
+            saveItems();
+            render();
+          });
+
           var editBtn = document.createElement("button");
           editBtn.type = "button";
           editBtn.className = "btn-edit";
@@ -822,6 +853,7 @@
           });
 
           titleRow.appendChild(titleEl);
+          titleRow.appendChild(hotBtn);
           titleRow.appendChild(editBtn);
           content.appendChild(titleRow);
 
@@ -875,14 +907,24 @@
         });
       }
 
-      function buildPlainShareText() {
+      function getShareItems() {
         var list = getFilteredItems();
+        return list.filter(function (item) {
+          return item.hot;
+        }).concat(list.filter(function (item) {
+          return !item.hot;
+        }));
+      }
+
+      function buildPlainShareText() {
+        var list = getShareItems();
         if (list.length === 0) return "";
         var noPreview = document.getElementById("noPreviewToggle").checked;
 
         var lines = ["🎁 *Mi Lista de Deseos (Wishlist):*", ""];
         list.forEach(function (item) {
-          var prefix = item.purchased ? "• ~" + item.title + "~" : "• *" + item.title + "*";
+          var title = item.hot ? item.title + " 🔥" : item.title;
+          var prefix = item.purchased ? "• ~" + title + "~" : "• *" + title + "*";
           lines.push(prefix);
           if (item.url) {
             lines.push("  " + (noPreview ? stripProtocol(item.url) : item.url));
@@ -893,11 +935,12 @@
       }
 
       function buildRichHtml() {
-        var list = getFilteredItems();
+        var list = getShareItems();
         if (list.length === 0) return "";
         var htmlItems = list
           .map(function (item) {
-            var safeTitle = item.title
+            var title = item.hot ? item.title + " 🔥" : item.title;
+            var safeTitle = title
               .replace(/&/g, "&amp;")
               .replace(/</g, "&lt;")
               .replace(/>/g, "&gt;");
