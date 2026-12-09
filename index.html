@@ -1154,11 +1154,11 @@
       <div class="price-range-bar">
         <label class="price-range-field" for="suggestionsMinInput">
           Mín $
-          <input type="number" id="suggestionsMinInput" class="price-range-input" min="0" step="1" inputmode="numeric" placeholder="Sin mínimo" />
+          <input type="text" id="suggestionsMinInput" class="price-range-input" inputmode="numeric" autocomplete="off" placeholder="10.000" />
         </label>
         <label class="price-range-field" for="suggestionsMaxInput">
           Máx $
-          <input type="number" id="suggestionsMaxInput" class="price-range-input" min="0" step="1" inputmode="numeric" placeholder="Sin máximo" />
+          <input type="text" id="suggestionsMaxInput" class="price-range-input" inputmode="numeric" autocomplete="off" placeholder="4.000.000" />
         </label>
         <button type="button" id="suggestionsApplyRangeBtn" class="price-range-apply">Buscar</button>
       </div>
@@ -1175,11 +1175,11 @@
       <div class="price-range-bar">
         <label class="price-range-field" for="comparisonMinInput">
           Mín $
-          <input type="number" id="comparisonMinInput" class="price-range-input" min="0" step="1" inputmode="numeric" placeholder="Sin mínimo" />
+          <input type="text" id="comparisonMinInput" class="price-range-input" inputmode="numeric" autocomplete="off" placeholder="10.000" />
         </label>
         <label class="price-range-field" for="comparisonMaxInput">
           Máx $
-          <input type="number" id="comparisonMaxInput" class="price-range-input" min="0" step="1" inputmode="numeric" placeholder="Sin máximo" />
+          <input type="text" id="comparisonMaxInput" class="price-range-input" inputmode="numeric" autocomplete="off" placeholder="4.000.000" />
         </label>
         <button type="button" id="comparisonApplyRangeBtn" class="price-range-apply">Comparar</button>
       </div>
@@ -1268,7 +1268,7 @@
 
   <script>
     (function () {
-      const APP_VERSION = "v1.2.2";
+      const APP_VERSION = "v1.2.3";
       const WORKER_URL = "https://wishlist-price-comparator.molinas87.workers.dev";
       const VISION_WORKER_URL = "https://wishlist-vision-analyzer.molinas87.workers.dev";
       var STORAGE_KEY = "mi_wishlist_items_v2";
@@ -1482,7 +1482,9 @@
         function readValue(input) {
           var value = input.value.trim();
           if (!value) return null;
-          var number = Number(value);
+          var digits = value.replace(/\D/g, "");
+          if (!digits) return null;
+          var number = Number(digits);
           return isFinite(number) && number >= 0 ? number : null;
         }
 
@@ -1492,10 +1494,45 @@
           var previousMin = minPrice;
           minPrice = maxPrice;
           maxPrice = previousMin;
-          minInput.value = String(minPrice);
-          maxInput.value = String(maxPrice);
+          minInput.value = formatPriceInputValue(minPrice);
+          maxInput.value = formatPriceInputValue(maxPrice);
         }
         return { minPrice: minPrice, maxPrice: maxPrice };
+      }
+
+      function formatPriceInputValue(value) {
+        var digits = String(value === null || typeof value === "undefined" ? "" : value).replace(/\D/g, "");
+        return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      function formatPriceInputField(input) {
+        var selectionStart = input.selectionStart;
+        var digitsBeforeCursor = selectionStart === null ? 0 : input.value.slice(0, selectionStart).replace(/\D/g, "").length;
+        input.value = formatPriceInputValue(input.value);
+        if (selectionStart !== null && typeof input.setSelectionRange === "function") {
+          var cursor = 0;
+          var digitsSeen = 0;
+          while (cursor < input.value.length && digitsSeen < digitsBeforeCursor) {
+            if (/\d/.test(input.value.charAt(cursor))) digitsSeen++;
+            cursor++;
+          }
+          input.setSelectionRange(cursor, cursor);
+        }
+      }
+
+      function initializePriceRangeInputs() {
+        [
+          { id: "suggestionsMinInput", value: 10000 },
+          { id: "suggestionsMaxInput", value: 4000000 },
+          { id: "comparisonMinInput", value: 10000 },
+          { id: "comparisonMaxInput", value: 4000000 }
+        ].forEach(function (field) {
+          var input = document.getElementById(field.id);
+          if (!input.value.trim()) input.value = formatPriceInputValue(field.value);
+          input.addEventListener("input", function () {
+            formatPriceInputField(input);
+          });
+        });
       }
 
       function hasPriceRange(range) {
@@ -2687,6 +2724,7 @@
       function init() {
         items = loadItems();
         document.getElementById("appVersion").textContent = APP_VERSION;
+        initializePriceRangeInputs();
         render();
         document.getElementById("visionModalCloseBtn").addEventListener("click", closeVisionResultModal);
         document.getElementById("visionResultModal").addEventListener("click", function (event) {

@@ -2,6 +2,11 @@
 
 Este archivo resume los cambios visibles de la aplicación por versión. La sección base reúne cambios anteriores a la primera versión identificada en el código (`v1.2.0`).
 
+## [v1.2.3] - 2026-12-09
+
+### Mejorado
+- Los filtros de precio se inicializan en $10.000 y $4.000.000; los campos agregan separadores de miles y convierten el valor completo al consultar.
+
 ## [v1.2.2] - 2026-12-09
 
 ### Añadido
